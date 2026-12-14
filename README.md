@@ -14,8 +14,8 @@
 
 ## Anki
 <p align="left">
-  <img width="412" height="auto" alt="image" src="https://github.com/user-attachments/assets/b474614e-b565-4710-a813-2effd299a702" />
-  <img width="412" height="auto" alt="image" src="https://github.com/user-attachments/assets/cb5b51c5-d4b7-45a7-a2c4-2bdd16a0ad25" />
+  <img width="350" height="auto" alt="image" src="https://github.com/user-attachments/assets/b474614e-b565-4710-a813-2effd299a702" />
+  <img width="350" height="auto" alt="image" src="https://github.com/user-attachments/assets/cb5b51c5-d4b7-45a7-a2c4-2bdd16a0ad25" />
 </p>
 
 
