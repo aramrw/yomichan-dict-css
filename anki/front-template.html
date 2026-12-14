@@ -1,20 +1,17 @@
-<div lang="ja" id="mainDiv">
-	<script>
-		qFade = 0; // card appears immediately instead of fading in
-	</script>
+<div id="mainDiv" class="frontCard">
+  <script>
+    qFade = 0; // card appears immediately instead of fading in
+  </script>
 
-	<div id="kanjiHover">
-		<div id="word" class="">
-			<div id="onlyWrd">
-				{{#wordDictionaryForm}}
-				{{edit:wordDictionaryForm}}
-			</div>
-			{{/wordDictionaryForm}}
-			{{^wordDictionaryForm}}
-			{{/wordDictionaryForm}}
-		</div>
-		<div id="sentence">
-			{{edit:sentence}}
-		</div>
-	</div>
+  <div id="kanjiHover">
+    {{#wordDictionaryForm}}
+    <div id="word">
+      <div id="onlyWrd">{{edit:wordDictionaryForm}}</div>
+    </div>
+    {{/wordDictionaryForm}}
+
+    <div id="sentence">
+      {{edit:sentence}}
+    </div>
+  </div>
 </div>

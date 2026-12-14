@@ -11,6 +11,19 @@
 ## Anki
 <img src="https://github.com/user-attachments/assets/e3c5cad0-dd9d-4039-9241-0ab1fdce6236" width="500px" />
 
+<!-- TODO: Replace screenshot above with updated yomichan_rs-style card screenshot -->
+
+### Card Features (`aramrw` note type)
+- **Front:** Centered, boxy dark card with target word (`wordDictionaryForm`) and context sentence (`sentence`).
+- **Back (`yomichan_rs`-inspired layout):**
+  - Compact word & reading header (`reading`, `wordDictionaryForm`) that fits the text width.
+  - Color-coded **`frequency`** pill badges (`yzk-freq`, `Wikipedia`, `Web`, etc.).
+  - Side-by-side **`picture`** (with `wordAudio` / `sentenceAudio` overlaid in the top-left) and **`sentence`** (stacks vertically on mobile).
+  - Full-width **`definition`** card supporting both Yomitan glossaries and `.anki-breakdown` grammar tables.
+  - Bottom **`Tags`** pill badges.
+
+Files in [`anki/`](./anki): [`front-template.html`](./anki/front-template.html) | [`back-template.html`](./anki/back-template.html) | [`style.css`](./anki/style.css)
+
 **[Download Anki Template (.apkg)](https://github.com/aramrw/yomichan-dict-css/releases/download/1.2.0/anki-note.apkg)**
 
 ### Anki Plugins

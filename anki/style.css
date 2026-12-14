@@ -1,4 +1,4 @@
-/****** colors ******/
+/****** Color Tokens (yomichan_rs inspired) ******/
 :root {
   --red: #fd5c5c;
   --blue: #89daff;
@@ -6,197 +6,284 @@
   --green: #4e937a;
   --purple: #afa2ff;
 
-  --background: #121511;
+  --bg-canvas: #111312;
+  --bg-card: #161817;
+  --bg-elevated: #1b1e1c;
+  --border-subtle: #2a2e2b;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
 
+  font-size: 14px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   quotes: "\201c""\201d""\2018""\2019";
 }
 
-/****** card css ******/
-:root {
-  font-size: 16px;
-}
-
-/** word in sentence background color with outline */
-span[style*="background-color: rgb(19, 19, 19)"] {
-  padding: 3px 5px;
-  margin: 0px 2px;
-  border-radius: 8px;
-  box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.75);
-  outline: #222 solid;
-}
-
-#mainDiv {
-  height: 100%;
-  background-color: transparent;
-  border-radius: 10px;
-  //outline: #222 solid;
-}
-
-#kanjiHover {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+/****** Base Layout ******/
+body,
+body.nightMode {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Sans", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  margin: 0;
+  padding: 14px;
 }
 
 .win,
 .mac,
 .linux:not(.android) {
-  max-width: 1200px;
-  text-align: center;
-  margin: auto;
+  max-width: 820px;
+  margin: 0 auto;
 }
 
-body,
-body.nightMode {
-  font-family: Noto Sans JP, Hiragino Sans;
-  ;
-  font-size: 14px;
-  text-align: center;
-  color: white;
-  background: var(--background);
-}
-
-img {
-  width: auto;
-  height: auto;
-  max-width: min(960px, 100%);
-  max-height: 350px;
-  //border-radius: 10px;
-  box-shadow: 0px 0px 15px -5px rgba(0, 0, 0, 1);
-  margin-bottom: 1rem;
+#mainDiv {
+  width: 100%;
+  background: transparent;
 }
 
 a {
-  color: inherit !important;
+  color: var(--blue) !important;
+  text-decoration: none;
 }
 
-/* yomichan exports a lot of things as lists (pitch, dictionaries, freq lists), so this strips the formmating so it looks reasonable */
-ul,
-ol {
-  list-style: none;
-  margin: 0;
-  padding-left: 0;
-  display: inline;
+.fieldLabel {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  text-align: left;
+  letter-spacing: 0.01em;
 }
 
-li {
+/* Dark pill spans (e.g. inline pitch/freq tags) */
+span[style*="background-color: rgb(19, 19, 19)"] {
+  padding: 2px 6px;
+  margin: 0 2px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+/****** FRONT CARD (Centered, Boxy) ******/
+.frontCard {
   text-align: center;
-  margin: 0rem;
-  padding: 0.2rem;
-  //background-color: #2727270;
-  //outline: #222 solid;
-  border-radius: 8px;
-  box-shadow: 0px 0px 5px 0px rgba(19, 19, 19, 1);
 }
 
-ul li {
-  padding: 5px 10px;
+.frontCard #kanjiHover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.frontCard #word {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  max-width: 100%;
+  padding: 10px 20px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+}
+
+.frontCard #onlyWrd {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.frontCard #sentence {
+  width: 100%;
+  box-sizing: border-box;
   text-align: center;
-  background-color: #2727270;
-  border-radius: 6px;
-  box-shadow: 0px 0px 10px 0px rgba(19, 19, 19, 1);
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.45;
+  padding: 14px 18px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
 }
 
-/* changes the furigana pitch graphs to be red and spaced a bit nicer */
+/****** BACK CARD (yomichan_rs Saved Note Layout) ******/
+.backCard {
+  text-align: left;
+}
+
+.backCard #kanjiHover {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+}
+
+/* Header: Word Box + Frequency Pills */
+#wordHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+#wordRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.backCard #word {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+}
+
+#reading {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 1px 8px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.backCard #onlyWrd {
+  display: flex;
+  flex-direction: row;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
 #word span {
   border-color: var(--red) !important;
-  padding-top: 5px;
+  padding-top: 3px;
 }
 
-/* if there's more than one item in the reading field, only show the first one */
 #word li:not(:first-child) {
   display: none;
 }
 
-#onlyWrd {
+/* Frequency Pills (yomichan_rs style) */
+#frequencyBar ul {
   display: flex;
-  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left !important;
 }
 
-#reading {
-  font-size: 1.5rem;
-  padding: 0rem 0.4rem 0rem 0.4rem;
-  position: relative;
-  top: 5px;
-  //outline: #222 solid;
-  background-color: #181819;
-  border-radius: 6px;
-  margin-bottom: 0.2rem;
-}
-
-#word {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+#frequencyBar li {
+  display: inline-flex;
   align-items: center;
-  min-width: auto;
-  padding: 0.4rem 0.4rem 0rem 0.4rem;
-  outline: #222 solid;
-  background-color: #131313;
-  border-radius: 10px;
-  box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
 }
 
-#sentence {
-  display: block;
-  text-align: center;
-  font-size: 2.1rem;
-  margin-bottom: 1rem;
-  background-color: #161616;
-  outline: #222 solid;
-  border-radius: 10px;
-  padding: 0.5rem 0.1rem 0.34rem 1.3rem;
-  box-shadow: 0px 0px 5px 0px rgba(19, 19, 19, 1);
+#frequencyBar li.freq-green {
+  background-color: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
 }
 
-#definition {
-  padding: 0.6rem 0.2rem;
-  margin-bottom: 0.5rem;
-  font-size: 1.7rem;
+#frequencyBar li.freq-amber {
+  background-color: rgba(217, 119, 6, 0.16);
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #fbbf24;
+}
+
+#frequencyBar li.freq-blue {
+  background-color: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.5);
+  color: #93c5fd;
+}
+
+#frequencyBar li.freq-neutral {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+}
+
+/* Middle 2-Column Row: Picture (Left) + Sentence (Right) */
+#mediaSentenceRow {
   display: grid;
-  place-items: center;
-  text-align: center;
-  background-color: #131313;
-  outline: #222 solid;
-  border-radius: 10px;
-  box-shadow: 0px 0px 5px 0px rgba(19, 19, 19, 1);
+  grid-template-columns: 270px 1fr;
+  gap: 14px;
+  align-items: start;
+  width: 100%;
 }
 
-/* the highlighted word in the sentence */
-.highlight,
-.nightMode .highlight {
-  color: var(--red);
-  background-color: #171717;
-  padding: 3px;
-  padding-top: 8px;
-  padding-bottom: 4px;
-  margin: 0 3px;
+#mediaSentenceRow.noPicture {
+  grid-template-columns: 1fr;
+}
+
+#picture {
+  width: 100%;
+}
+
+.mediaWrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.mediaWrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: cover;
   border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+}
+
+.overlayAudio {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: flex;
+  gap: 4px;
+  z-index: 2;
+}
+
+#centeredAudio,
+.audioRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .audio {
-  position: absolute;
-  background-color: rgb(51, 51, 51, 0.3);
-  border-radius: 6px;
-  box-shadow: 10px 10px 10px 0px rgba(0, 0, 0, 0.75);
-}
-
-.sentenceAudio {
-  margin-left: 50px;
-}
-
-#centeredAudio {
-  display: grid;
-  place-items: center;
-}
-
-#centeredAudio .audio {
-  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(17, 19, 18, 0.82);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 2px;
 }
 
 .audio circle {
@@ -204,33 +291,112 @@ ul li {
 }
 
 .playImage path {
-  fill: rgb(0, 0, 0, 1) !important;
-  stroke: black !important;
+  fill: var(--text-primary) !important;
+  stroke: var(--text-primary) !important;
 }
 
-/* changes the cursor to look like a hand when you hover a kanji with kanjihover enabled */
+#sentenceWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+}
+
+.backCard #sentence {
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 10px 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+}
+
+/* Highlighted target word inside sentence */
+.highlight,
+.nightMode .highlight {
+  display: inline-block;
+  color: var(--red);
+  background-color: rgba(253, 92, 20, 0.2);
+  border: 1px solid rgba(253, 92, 92, 0.35);
+  padding: 0 5px;
+  border-radius: 4px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+/****** Definition & Grammar Breakdown Card ******/
+#definition {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  text-align: left;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+}
+
+/* Clean list handling for Yomitan dictionaries */
+#definition ul,
+#definition ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+#definition .yomitan-glossary > ol {
+  list-style: none;
+  padding-left: 0;
+}
+
+#definition .yomitan-glossary > ol > li {
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+#definition .yomitan-glossary > ol > li:last-child {
+  margin-bottom: 0;
+}
+
+/****** Bottom Anki Tags ******/
+#tagsSection {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+#tagsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tagPill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+/****** KanjiHover & Pitch Graph ******/
 .kanjiHoverTarget {
   cursor: pointer;
 }
 
-#freq {
-  font-size: 0.8rem;
-  margin: 8px;
-  margin-top: 1rem;
-  left: 0px;
-  right: 0px;
-  display: none;
-  border: 1px solid white;
-  border-radius: 5px;
-  padding: 4px;
-}
-
-/****** pitch graphs ******/
 #pitchGraph {
   font-size: 0;
-  /* we want to hide "no pitch accent data found" etc */
-  color: var(--background);
-  margin-top: 1rem;
+  color: var(--bg-canvas);
+  margin-top: 0.75rem;
 }
 
 #pitchGraph svg {
@@ -238,14 +404,14 @@ ul li {
 }
 
 circle {
-  fill: #fff !important;
-  stroke: #fff !important;
+  fill: var(--text-primary) !important;
+  stroke: var(--text-primary) !important;
   stroke-width: 5 !important;
 }
 
 path {
   fill: none !important;
-  stroke: #fff !important;
+  stroke: var(--text-primary) !important;
   stroke-width: 5 !important;
 }
 
@@ -253,83 +419,144 @@ path {
   display: none;
 }
 
-/****** mobile styling ******/
-.mobile .card img {
-  max-width: 100%;
-  max-height: none;
+/****** Mobile & Narrow Screen Styling ******/
+@media (max-width: 560px) {
+  #mediaSentenceRow {
+    grid-template-columns: 1fr;
+  }
+
+  .backCard #sentence {
+    min-height: 0;
+  }
+}
+
+.mobile body,
+.mobile.nightMode {
+  padding: 8px;
 }
 
 .mobile .card {
-  margin: 0.5em 0em;
-  border-radius: 0px;
+  margin: 0;
 }
 
-.mobile #content {
-  margin: 0.5em 0em;
-  border-radius: 0px;
+.mobile #mediaSentenceRow {
+  grid-template-columns: 1fr;
 }
 
-.mobile #word {
-  font-size: 2.5rem;
+.mobile .frontCard #onlyWrd {
+  font-size: 2rem;
 }
 
-.mobile #sentence {
-  min-width: 95%;
-  border-radius: 0px;
+.mobile .frontCard #sentence {
+  font-size: 1.3rem;
+  padding: 12px 14px;
+}
+
+.mobile .backCard #sentence {
+  font-size: 1.15rem;
+  min-height: 0;
 }
 
 .mobile #definition {
-  border-radius: 0px;
+  font-size: 0.98rem;
+  padding: 12px;
+  overflow-x: auto;
 }
 
-.mobile .audio {
-  border-radius: 0px 0px 6px 0px;
+.mobile .mediaWrap img {
+  max-height: 220px;
 }
 
-.mobile img {
-  border-radius: 0px;
-}
-
-}
-
-/***********************
-OPTIONS FOR NSFW IMAGES
-
-Option 1.) NSFW images display on desktop, but (nsfw) image is hidden on mobile (default)
-
-Option 2.) NSFW images are blurred on both desktop and mobile, and can be viewed by hovering/tapping the image
-
-Option 3.) NSFW images display on desktop, but are blurred on mobile (and can be viewed by tapping the image)
-
-Option 1 is enabled by default, while options 2 and 3 are commented out. To use another option you need to uncomment the option you want (as well as comment out or delete option 1).
-
-/* OPTION 1 */
+/****** NSFW Image Options ******/
 .mobile .NSFW img:first-of-type {
   display: none;
 }
 
-.mobile .NSFW .audio {
+.mobile .NSFW .overlayAudio {
   position: static;
 }
 
-/* OPTION 2
-.NSFW img {
-	filter: blur(30px);
-	margin-bottom: 20px;
+/* DEFINITION STYLES */
+/****** Reusable Grammar Breakdown Classes ******/
+.anki-breakdown {
+  width: 100%;
+  text-align: left;
+  font-size: 0.95rem;
 }
 
-.NSFW img:hover {
-  filter: blur(0px);
-	margin-bottom: 20px;
-}
-*/
-
-/* OPTION 3
-.mobile .NSFW img {
-  filter: blur(30px);
+.anki-sentence-box {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--blue);
+  border-radius: 5px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
 }
 
-.mobile .NSFW img:hover {
-  filter: blur(0px);
+.anki-en {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
 }
-*/
+
+.anki-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.anki-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+}
+
+.anki-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin: 0 !important;
+}
+
+.anki-table th {
+  background-color: var(--bg-elevated);
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.anki-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+  color: var(--text-primary);
+}
+
+.anki-table tr:last-child td {
+  border-bottom: none;
+}
+
+.anki-table td.word-col {
+  font-weight: 700;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+.anki-table td.target-col {
+  font-weight: 700;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+.anki-table td.notes-col {
+  min-width: 170px;
+  color: var(--text-muted);
+}
