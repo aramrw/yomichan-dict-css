@@ -1,6 +1,10 @@
 ## Yomitan
 > 酩酊 | 阿鼻叫喚
-<img src="https://github.com/user-attachments/assets/5ea1ab5f-a62b-4af9-b5ce-5770ddb5ae5b" width="500px" />
+<p align="left">
+  <img src="https://github.com/user-attachments/assets/5ea1ab5f-a62b-4af9-b5ce-5770ddb5ae5b" width="400px" />
+  <img width="400" height="auto" alt="image" src="https://github.com/user-attachments/assets/93fdc1ce-96c2-413f-9a13-c79e917ce340" />
+</p>
+
 
 **[Download Dictionaries (.zip)](https://github.com/aramrw/yomichan-dict-css/releases/download/v1.3.0/yomitan-dicts.zip)** |
 **[Download Dictionaries (.json)](https://github.com/aramrw/yomichan-dict-css/releases/download/v1.3.0/yomitan-dictionaries-json.rar)** |
@@ -9,7 +13,12 @@
 [Standalone Yomichan Audio Server (No Anki Needed)](https://github.com/aramrw/yomichan_audio_server)
 
 ## Anki
-<img src="https://github.com/user-attachments/assets/e3c5cad0-dd9d-4039-9241-0ab1fdce6236" width="500px" />
+<p align="left">
+  <img width="423" height="251" alt="image" src="https://github.com/user-attachments/assets/b474614e-b565-4710-a813-2effd299a702" />
+  <img width="412" height="261" alt="image" src="https://github.com/user-attachments/assets/cb5b51c5-d4b7-45a7-a2c4-2bdd16a0ad25" />
+</p>
+
+
 
 <!-- TODO: Replace screenshot above with updated yomichan_rs-style card screenshot -->
 
