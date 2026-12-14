@@ -20,7 +20,7 @@
 
 Files in [`anki/`](./anki): [`front-template.html`](./anki/front-template.html) | [`back-template.html`](./anki/back-template.html) | [`style.css`](./anki/style.css)
 
-**[Download Anki Template (.apkg)](https://github.com/aramrw/yomichan-dict-css/releases/download/1.2.0/anki-note.apkg)**
+**[Download Anki Template (.apkg)](https://github.com/aramrw/yomichan-dict-css/releases/tag/v2.0.0/note.apkg)**
 
 ### Anki Plugins
 **[Anki Connect](https://ankiweb.net/shared/info/2055492159) |
