@@ -5,7 +5,7 @@
   <img width="400" height="auto" alt="image" src="https://github.com/user-attachments/assets/93fdc1ce-96c2-413f-9a13-c79e917ce340" />
 </p>
 
-[Settings](https://github.com/aramrw/yomichan-dict-css/releases/download/v1.3.0/yomitan-settings-2024-10-21-22-44-30.json) |
+[Settings](https://github.com/aramrw/yomichan-dict-css/releases/download/v2.0.0/yomitan-settings-2026-12-14-08-16-43.json) |
 [Standalone Yomichan Audio Server (No Anki Needed)](https://github.com/aramrw/yomichan_audio_server)
 
 ## Anki
